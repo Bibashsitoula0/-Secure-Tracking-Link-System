@@ -1,0 +1,229 @@
+﻿ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Details - Photos & Location</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1600px; margin: 0 auto; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); }
+        .header h1 { margin-bottom: 10px; font-size: 32px; }
+        .session-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
+        .info-card { background: rgba(255, 255, 255, 0.2); padding: 15px; border-radius: 8px; backdrop-filter: blur(10px); }
+        .info-label { font-size: 12px; opacity: 0.9; text-transform: uppercase; letter-spacing: 1px; }
+        .info-value { font-size: 18px; font-weight: bold; margin-top: 5px; }
+        .main-content { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .section { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); }
+        .section h2 { color: #333; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; display: flex; align-items: center; gap: 10px; }
+        .controls { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+        .btn { padding: 10px 20px; font-size: 14px; font-weight: 600; border: none; border-radius: 6px; cursor: pointer; transition: all 0.3s ease; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
+        .location-list { max-height: 600px; overflow-y: auto; border: 1px solid #e0e0e0; border-radius: 8px; }
+        .location-item { padding: 15px; border-bottom: 1px solid #e0e0e0; display: grid; grid-template-columns: auto 1fr; gap: 15px; align-items: start; transition: background-color 0.2s; }
+        .location-item:hover { background-color: #f9f9f9; }
+        .location-number { background: #667eea; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+        .location-coords { font-size: 16px; font-weight: 600; color: #333; margin-bottom: 8px; font-family: 'Courier New', monospace; }
+        .location-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; font-size: 12px; color: #666; margin-top: 8px; }
+        .meta-item { background: #f5f5f5; padding: 8px; border-radius: 4px; }
+        .meta-label { font-weight: 600; color: #333; }
+        .meta-value { color: #667eea; word-break: break-all; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; max-height: 600px; overflow-y: auto; border: 1px solid #e0e0e0; padding: 10px; border-radius: 8px; }
+        .photo-card { background: #f9f9f9; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); transition: transform 0.2s; cursor: pointer; }
+        .photo-card:hover { transform: scale(1.05); }
+        .photo-card img { width: 100%; height: 120px; object-fit: cover; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); }
+        .modal-content { position: relative; max-width: 90%; max-height: 90%; margin: auto; top: 50%; transform: translateY(-50%); }
+        .modal-content img { width: 100%; height: auto; border-radius: 8px; }
+        .close-modal { position: absolute; top: 20px; right: 40px; color: white; font-size: 40px; font-weight: bold; cursor: pointer; z-index: 1001; }
+        .summary-stats { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 15px; }
+        .summary-item { background: rgba(255, 255, 255, 0.2); padding: 12px; border-radius: 6px; text-align: center; }
+        .summary-item-value { font-size: 20px; font-weight: bold; }
+        .empty-message { text-align: center; padding: 40px; color: #999; }
+        @media (max-width: 1200px) { .main-content { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1> Session Details & Analytics</h1>
+            <div class="session-info">
+                <div class="info-card"><div class="info-label">Session ID</div><div class="info-value" id="sessionId">Loading...</div></div>
+                <div class="info-card"><div class="info-label">Status</div><div class="info-value" id="status">Active</div></div>
+                <div class="info-card"><div class="info-label">Expires</div><div class="info-value" id="expiresAt">--:--</div></div>
+                <div class="info-card"><div class="info-label">Created</div><div class="info-value" id="createdAt">--:--</div></div>
+            </div>
+        </div>
+
+        <div class="summary-stats">
+            <h3> Session Summary</h3>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-item-value" id="photoCount">0</div>
+                    <div>Photos Captured</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-item-value" id="locationCount">0</div>
+                    <div>Location Updates</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-item-value" id="duration">0m</div>
+                    <div>Duration</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-item-value" id="avgAccuracy">--</div>
+                    <div>Avg GPS Accuracy</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="section">
+                <h2> Location History (Detailed)</h2>
+                <div class="controls">
+                    <button class="btn btn-primary" onclick="loadSessionDetails()"> Refresh</button>
+                </div>
+                <div class="location-list" id="locationList">
+                    <div class="empty-message">Loading location data...</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2> Captured Photos</h2>
+                <div class="controls">
+                    <button class="btn btn-primary" onclick="loadPhotos()"> Refresh</button>
+                </div>
+                <div class="gallery" id="gallery">
+                    <div class="empty-message">Loading photos...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="photoModal" class="modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="Full size photo">
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = window.location.origin + '/api';
+        const urlParams = new URLSearchParams(window.location.search);
+        const sessionId = urlParams.get('session');
+        let sessionData = null, photos = [];
+
+        if (!sessionId) {
+            document.getElementById('gallery').innerHTML = '<p class="empty-message">No session provided</p>';
+        } else {
+            document.getElementById('sessionId').textContent = sessionId;
+            loadSessionDetails();
+            loadPhotos();
+            setInterval(() => { loadSessionDetails(); loadPhotos(); }, 2000);
+        }
+
+        async function loadSessionDetails() {
+            try {
+                const response = await fetch(API_BASE_URL + '/session/details/' + sessionId);
+                if (!response.ok) throw new Error('Failed');
+                sessionData = await response.json();
+                
+                document.getElementById('status').textContent = sessionData.isActive ? 'Active' : 'Inactive';
+                document.getElementById('expiresAt').textContent = formatTime(sessionData.expiresAt);
+                document.getElementById('createdAt').textContent = formatTime(sessionData.createdAt);
+                document.getElementById('locationCount').textContent = sessionData.locationCount;
+                
+                const created = new Date(sessionData.createdAt);
+                const now = new Date();
+                const durationMs = now - created;
+                const minutes = Math.floor(durationMs / 60000);
+                const seconds = Math.floor((durationMs % 60000) / 1000);
+                document.getElementById('duration').textContent = minutes + 'm ' + seconds + 's';
+                
+                if (sessionData.locations && sessionData.locations.length > 0) {
+                    const avgAcc = (sessionData.locations.reduce((sum, l) => sum + (l.accuracy || 0), 0) / sessionData.locations.length).toFixed(1);
+                    document.getElementById('avgAccuracy').textContent = avgAcc + 'm';
+                }
+                
+                renderLocationHistory();
+            } catch (error) {
+                document.getElementById('locationList').innerHTML = '<p class="empty-message">Error loading location data</p>';
+            }
+        }
+
+        function renderLocationHistory() {
+            const locationList = document.getElementById('locationList');
+            if (!sessionData || !sessionData.locations || sessionData.locations.length === 0) {
+                locationList.innerHTML = '<p class="empty-message">No location data yet</p>';
+                return;
+            }
+
+            locationList.innerHTML = sessionData.locations.map((loc, idx) => `
+                <div class="location-item">
+                    <div class="location-number">${sessionData.locations.length - idx}</div>
+                    <div>
+                        <div class="location-coords">${loc.latitude.toFixed(6)}, ${loc.longitude.toFixed(6)}</div>
+                        ${loc.placeName || loc.city || loc.country ? `
+                            <div style="margin: 8px 0; padding: 12px; background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%); border-radius: 8px; font-size: 14px; border-left: 3px solid #1976d2;">
+                                <div style="font-weight: bold; color: #1976d2; margin-bottom: 6px; font-size: 15px;">📍 ${loc.placeName || 'Location'}</div>
+                                ${loc.tole ? `<div style="color: #666; margin-bottom: 3px;">🏘️ Tole: <span style="font-weight: 600; color: #333;">${loc.tole}</span></div>` : ''}
+                                ${loc.gaupalika ? `<div style="color: #666; margin-bottom: 3px;">🏛️ Gaupalika: <span style="font-weight: 600; color: #333;">${loc.gaupalika}</span></div>` : ''}
+                                <div style="color: #555; margin-top: 6px; padding-top: 6px; border-top: 1px solid #ccc; font-size: 13px;">📍 ${[loc.city, loc.area, loc.district, loc.country].filter(Boolean).join(' • ')}</div>
+                            </div>
+                        ` : ''}
+                        <div class="location-meta">
+                            <div class="meta-item"><div class="meta-label">📡 Accuracy</div><div class="meta-value">${(loc.accuracy || 0).toFixed(1)}m</div></div>
+                            <div class="meta-item"><div class="meta-label">⏱️ Time</div><div class="meta-value">${formatTime(loc.timestamp)}</div></div>
+                            <div class="meta-item"><div class="meta-label">🌐 IP</div><div class="meta-value">${loc.ipAddress || 'N/A'}</div></div>
+                            <div class="meta-item"><div class="meta-label">📱 Agent</div><div class="meta-value">${(loc.userAgent || 'N/A').substring(0, 30)}...</div></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function loadPhotos() {
+            try {
+                const response = await fetch(API_BASE_URL + '/photo/list/' + sessionId);
+                if (!response.ok) throw new Error('Failed');
+                const data = await response.json();
+                photos = data.photos || [];
+                document.getElementById('photoCount').textContent = data.photoCount || 0;
+                renderGallery();
+            } catch (error) {
+                document.getElementById('gallery').innerHTML = '<p class="empty-message">Error loading photos</p>';
+            }
+        }
+
+        function renderGallery() {
+            const gallery = document.getElementById('gallery');
+            if (!photos || photos.length === 0) {
+                gallery.innerHTML = '<p class="empty-message">No photos yet</p>';
+                return;
+            }
+            gallery.innerHTML = photos.map(photo => `
+                <div class="photo-card" onclick="openModal('${photo}')">
+                    <img src="/api/photo/download/${sessionId}/${photo}" alt="Photo" loading="lazy">
+                </div>
+            `).join('');
+        }
+
+        function openModal(src) {
+            document.getElementById('photoModal').style.display = 'block';
+            document.getElementById('modalImage').src = API_BASE_URL + '/photo/download/' + sessionId + '/' + src;
+        }
+
+        function closeModal() {
+            document.getElementById('photoModal').style.display = 'none';
+        }
+
+        function formatTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleString();
+        }
+    </script>
+</body>
+</html>

